@@ -1,0 +1,43 @@
+:root {
+  --bg: #0b0c0e;
+  --bg-elev: #111214;
+  --fg: #ecedef;
+  --fg-dim: #b5b8bd;
+  --accent: #8ab4ff;
+  --accent-2: #4fd1c5;
+  --line: rgba(255,255,255,0.06);
+
+  --r-card: 1rem;
+  --ease: cubic-bezier(.22,.61,.36,1);
+}
+
+html, body {
+  background-color: var(--bg);
+  color: var(--fg);
+  scroll-behavior: smooth;
+}
+
+/* soft light cone */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.05), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* faint grid texture */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 160px 160px, 160px 160px;
+  opacity: 0.4;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: -1;
+}
