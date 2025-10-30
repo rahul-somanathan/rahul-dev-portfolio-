@@ -1,1 +1,65 @@
-[]
+[
+  {
+    "slug": "tax-modernization-azure",
+    "title": "National Tax Modernization",
+    "client": "Public Sector",
+    "role": "Software Engineer",
+    "period": { "start": "2019-04", "end": "2021-09" },
+    "summary": "Re-architected legacy tax platform into .NET Core microservices on Azure; enabled 1M+ filings/year with 99.9% uptime.",
+    "problem": "Rigid monolith, long release cycles, limited observability.",
+    "approach": [
+      "Domain-aligned microservices with Docker & IaC",
+      "Async APIs + caching for throughput",
+      "Centralized logging & metrics for SRE"
+    ],
+    "impact": [
+      { "label": "Scale", "value": "1M+ filings/yr" },
+      { "label": "Uptime", "value": "99.9%" },
+      { "label": "Release speed", "value": "days → hours" }
+    ],
+    "stack": [".NET Core", "Azure", "Docker", "Terraform", "Redis"],
+    "tags": ["distributed-systems", "modernization", "devops", "observability"]
+  },
+  {
+    "slug": "warehouse-intelligence-dashboard",
+    "title": "Warehouse Intelligence & Sensors",
+    "client": "Logistics",
+    "role": "Lead Engineer",
+    "period": { "start": "2022-02", "end": "2023-06" },
+    "summary": "Unified telemetry from IoT sensors and WMS into a real-time dashboard; reduced incident diagnosis time by 60%.",
+    "problem": "Siloed data streams, noisy sensor signals, reactive ops.",
+    "approach": [
+      "Event-driven ingestion with stream processing",
+      "Time-series modeling + anomaly detection",
+      "Operator-first UI with clear runbooks"
+    ],
+    "impact": [
+      { "label": "MTTR", "value": "-60%" },
+      { "label": "Coverage", "value": "50+ sites" },
+      { "label": "Ops cost", "value": "-18%" }
+    ],
+    "stack": ["Node.js", "Kafka", "TimescaleDB", "React", "Grafana"],
+    "tags": ["distributed-systems", "ai-automation", "observability", "frontend"]
+  },
+  {
+    "slug": "credential-rotation-platform",
+    "title": "Credential Rotation & Secrets Platform",
+    "client": "Enterprise",
+    "role": "Consultant",
+    "period": { "start": "2023-08", "end": "2024-05" },
+    "summary": "Automated secret rotation across services; enforced least-privilege and eliminated static credentials in CI/CD.",
+    "problem": "Manual rotation, drift in IAM policies, audit pain.",
+    "approach": [
+      "Central broker with short-lived tokens",
+      "Policy-as-code & attestations",
+      "Pluggable providers for cloud/KV"
+    ],
+    "impact": [
+      { "label": "Rotation coverage", "value": "100% services" },
+      { "label": "Audit findings", "value": "-90%" },
+      { "label": "Incident risk", "value": "↓ (qualitative)" }
+    ],
+    "stack": ["Go", "AWS", "OpenID Connect", "GitHub Actions", "Vault"],
+    "tags": ["security", "devops", "performance"]
+  }
+]
