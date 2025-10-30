@@ -1,3 +1,4 @@
+import OrbitBreadcrumb from "@/components/OrbitBreadcrumb";
 "use client";
 
 import type { Project } from "@/data/types";
@@ -8,6 +9,7 @@ export default function CaseHeader({ p }: { p: Project }) {
   const reduced = useReducedMotion();
 
   return (
+    <OrbitBreadcrumb />
     <header>
       <p className="text-sm text-muted">Case Study</p>
       <h1 className="text-2xl md:text-4xl font-medium mt-1">{p.title}</h1>
