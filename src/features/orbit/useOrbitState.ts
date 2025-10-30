@@ -1,31 +1,49 @@
 "use client";
-import { useState } from "react";
+
+import { useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import type { OrbitAnchor } from "./orbit.config";
+import { setNavIntent } from "@/features/transition/navIntent";
 
 type OrbitState = "idle" | "hint" | "focus";
 
-export function useOrbitState() {
+export type UseOrbitState = {
+  state: OrbitState;
+  onHover: (a?: OrbitAnchor) => void;
+  onClick: (a: OrbitAnchor) => void;
+};
+
+export function useOrbitState(): UseOrbitState {
   const [state, setState] = useState<OrbitState>("idle");
   const router = useRouter();
 
-  function onHover(anchor?: OrbitAnchor) {
-    if (anchor && state === "idle") setState("hint");
-    if (!anchor && state === "hint") setState("idle");
-  }
+  const onHover = useCallback((a?: OrbitAnchor) => {
+    setState((s) => {
+      if (a && s === "idle") return "hint";
+      if (!a && s === "hint") return "idle";
+      return s;
+    });
+  }, []);
 
-  function onClick(anchor: OrbitAnchor) {
-    if (anchor.action === "palette") {
-      // Expose a custom event your command palette listens for.
-      window.dispatchEvent(new CustomEvent("open-command-palette"));
-      setState("focus");
-      return;
-    }
-    if (anchor.href) {
-      router.push(anchor.href);
-      setState("focus");
-    }
-  }
+  const onClick = useCallback(
+    (a: OrbitAnchor) => {
+      if (a.action === "palette") {
+        window.dispatchEvent(new CustomEvent("open-command-palette"));
+        setState("focus");
+        return;
+      }
+      if (a.href) {
+        // mark source so the destination can play the contract overlay
+        setNavIntent({ from: "hero", anchorId: a.id });
+        router.push(a.href);
+        setState("focus");
+      }
+    },
+    [router]
+  );
 
   return { state, onHover, onClick };
 }
+
+// also export as default to avoid import mismatches
+export default useOrbitState;

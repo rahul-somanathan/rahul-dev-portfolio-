@@ -9,7 +9,7 @@ import DiagramPane from "@/components/case/DiagramPane";
 import type { Metadata } from "next";
 
 export function generateStaticParams() {
-  return (data as Array<{ slug: string }>).map(p => ({ slug: p.slug }));
+  return (data as Array<{ slug: string }>).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
@@ -40,19 +40,25 @@ export default async function CasePage({
   const p = getProjectBySlug(slug);
   if (!p) return notFound();
 
-  const diagram = p.artifacts?.find(a => a.type === "image");
+  const diagram = p.artifacts?.find((a) => a.type === "image");
 
   return (
     <article className="container py-16">
       <CaseHeader p={p} />
       <Keyline />
 
-      <Section title="Situation" intro="What we were solving and why it mattered.">
+      <Section
+        title="Situation"
+        intro="What we were solving and why it mattered."
+      >
         <p className="text-sm md:text-base">{p.problem}</p>
       </Section>
 
       {p.constraints?.length ? (
-        <Section title="Constraints" intro="Forces and limits that shaped the solution.">
+        <Section
+          title="Constraints"
+          intro="Forces and limits that shaped the solution."
+        >
           <Bullets items={p.constraints} />
         </Section>
       ) : null}
@@ -76,7 +82,10 @@ export default async function CasePage({
       </Section>
 
       {p.reflection && (
-        <Section title="Reflection" intro="What I learned or would approach differently next time.">
+        <Section
+          title="Reflection"
+          intro="What I learned or would approach differently next time."
+        >
           <p className="text-sm md:text-base">{p.reflection}</p>
         </Section>
       )}

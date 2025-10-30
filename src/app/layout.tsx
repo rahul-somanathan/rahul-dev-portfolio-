@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import { site } from "@/lib/site";
 import PaletteProvider from "@/features/palette/PaletteProvider";
 import CommandPaletteMount from "@/features/palette/CommandPaletteMount";
+import RouteTransitionOverlay from "@/features/transition/RouteTransitionOverlay";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -26,11 +27,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
         <PaletteProvider>
+          <RouteTransitionOverlay />
           <Navbar />
           <div id="content" className="min-h-[calc(100vh-8rem)]">
             {children}
