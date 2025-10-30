@@ -3,10 +3,11 @@ import ProjectCardMini from "@/components/ProjectCardMini";
 import { getProjects } from "@/lib/projects";
 import Link from "next/link";
 import HeroOrbitMount from "@/features/hero/HeroOrbitMount";
+import BootGate from "@/components/BootGate";
 
 export const dynamic = 'error'; // fully static home
 
-export default function Home() {
+function HomeContent() {
   const ps = getProjects();
   const first = ps[0];
   const signals = first?.impact?.slice(0,3) ?? [
@@ -14,7 +15,6 @@ export default function Home() {
     { label: "Scale", value: "1M+ users/yr" },
     { label: "Speed", value: "days → hours" },
   ];
-  const featured = ps.slice(0, 3);
 
   return (
     <main className="min-h-screen container py-14">
@@ -62,5 +62,15 @@ export default function Home() {
         </section>
       </div>
     </main>
+  );
+}
+
+export default function Home() {
+  // Server component rendering the page + client BootGate
+  return (
+    <>
+      <BootGate />
+      <HomeContent />
+    </>
   );
 }
