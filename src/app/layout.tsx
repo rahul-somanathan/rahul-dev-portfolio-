@@ -30,12 +30,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
-        {/* Provider is a client component; safe to render here */}
         <PaletteProvider>
           <Navbar />
-          <main id="content" className="min-h-[calc(100vh-8rem)]">{children}</main>
+          <div id="content" className="min-h-[calc(100vh-8rem)]">
+            {children}
+          </div>
           <Footer />
-          {/* Mount the palette via a client wrapper */}
           <CommandPaletteMount />
         </PaletteProvider>
       </body>

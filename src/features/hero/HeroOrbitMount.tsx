@@ -5,5 +5,5 @@ import dynamic from "next/dynamic";
 const HeroOrbit = dynamic(() => import("./HeroOrbit"), { ssr: false });
 
 export default function HeroOrbitMount() {
-  return <HeroOrbit />;
+  return <HeroOrbit mode="ambient" />;
 }
