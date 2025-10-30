@@ -24,4 +24,9 @@ export type Project = {
   tags: Tag[];
   artifacts?: { type: "diagram" | "link" | "image" | "code"; src: string; caption?: string }[];
   privacy?: string;
+
+  // 👇 added for case template
+  constraints?: string[];
+  reflection?: string;
 };
+
