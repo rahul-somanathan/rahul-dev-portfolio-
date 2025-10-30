@@ -1,20 +1,19 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-type Node = {
-  angle: number;   // radians
-  omega: number;   // rad/s (steady)
-  ring: number;    // ring index
-  r: number;       // dot radius
-};
+type AmbientNode = { angle: number; omega: number; ring: number; r: number };
+export type HeroAnchor = { id: string; ring: number; slot: number };
 
 export default function HeroOrbit({
   mode = "ambient",
   height = 280,
-  ellipse = 0.6,          // 1 = circle
+  ellipse = 0.88,
   density = 22,
-  showGuides = true,       // NEW: show orbit lines
-  showNucleus = true,      // NEW: show center
+  showGuides = true,
+  showNucleus = true,
+  anchors = [],
+  ticksPerRing = 12,
+  onLayout,
 }: {
   mode?: "ambient" | "card";
   height?: number;
@@ -22,6 +21,9 @@ export default function HeroOrbit({
   density?: number;
   showGuides?: boolean;
   showNucleus?: boolean;
+  anchors?: HeroAnchor[];
+  ticksPerRing?: number;
+  onLayout?: (pos: Record<string, { x: number; y: number; ring: number }>) => void;
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -31,15 +33,15 @@ export default function HeroOrbit({
     const canvas = canvasRef.current!;
     const ctx = canvas.getContext("2d")!;
 
-    // Visual palette — tuned for dark UI
-    const MAX_DPR     = 2;
-    const DOT_FILL    = "rgba(205,214,236,0.55)";
-    const DOT_STROKE  = "rgba(205,214,236,0.8)";
-    const GUIDE_COLOR = "rgba(205,214,236,0.18)"; // faint but readable
-    const NUCLEUS_FILL= "rgba(205,214,236,0.14)";
+    const MAX_DPR = 2;
+    const DPR = Math.min(MAX_DPR, Math.max(1, window.devicePixelRatio || 1));
+
+    const DOT_FILL = "rgba(205,214,236,0.55)";
+    const DOT_STROKE = "rgba(205,214,236,0.8)";
+    const GUIDE_COLOR = "rgba(205,214,236,0.22)";
+    const NUCLEUS_FILL = "rgba(205,214,236,0.14)";
     const NUCLEUS_STK = "rgba(205,214,236,0.28)";
 
-    const DPR = Math.min(MAX_DPR, Math.max(1, window.devicePixelRatio || 1));
     const RINGS = 4;
 
     let raf = 0;
@@ -47,28 +49,28 @@ export default function HeroOrbit({
 
     function resize() {
       const targetW = wrap.clientWidth || window.innerWidth;
-      const targetH = mode === "ambient" ? (wrap.clientHeight || window.innerHeight) : height;
-      w = canvas.width  = Math.max(1, Math.floor(targetW * DPR));
-      h = canvas.height = Math.max(1, Math.floor(targetH * DPR));
+      const targetH = mode === "ambient" ? wrap.clientHeight || window.innerHeight : height;
+      w = (canvas.width = Math.max(1, Math.floor(targetW * DPR)));
+      h = (canvas.height = Math.max(1, Math.floor(targetH * DPR)));
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     }
 
-    const nodes: Node[] = [];
+    const nodes: AmbientNode[] = [];
 
     function rebuildNodes() {
       nodes.length = 0;
-
-      const cssW = (w || 1) / DPR || (wrap.offsetWidth || 1200);
-      const cssH = (h || 1) / DPR || (mode === "ambient" ? (wrap.clientHeight || 700) : height);
+      const cssW = (w || 1) / DPR || wrap.offsetWidth || 1200;
+      const cssH = (h || 1) / DPR || (mode === "ambient" ? wrap.clientHeight || 700 : height);
       const minDim = Math.min(cssW, cssH);
 
-      // bigger inner void for a clean center
       const INNER = Math.max(92, minDim * 0.18);
       const OUTER = Math.max(minDim * 0.42, INNER + 120);
 
-      const baseCount = Math.max(12, Math.round(density * Math.min(1.4, (wrap.offsetWidth || 1200) / 1200)));
+      const baseCount = Math.max(
+        12,
+        Math.round(density * Math.min(1.4, (wrap.offsetWidth || 1200) / 1200))
+      );
 
-      // simple outward bias
       const perRing: number[] = [];
       for (let r = 0; r < RINGS; r++) {
         const t = r / (RINGS - 1 || 1);
@@ -76,23 +78,13 @@ export default function HeroOrbit({
       }
 
       for (let ring = 0; ring < RINGS; ring++) {
-        const t = ring / (RINGS - 1 || 1);
-        const R = INNER + (OUTER - INNER) * t;
-
         const count = perRing[ring];
         for (let i = 0; i < count; i++) {
           const angle = (i / count) * Math.PI * 2 + Math.random() * (Math.PI / 28);
-          // Calm speeds: ~45–90s per revolution
-          const revSec = 45 + Math.random() * 45;
+          const revSec = 60 + Math.random() * 45; // calm: 60–105s/rev
           const dir = Math.random() < 0.5 ? 1 : -1;
-          const omega = dir * ((Math.PI * 2) / revSec);
-
-          nodes.push({
-            angle,
-            omega,
-            ring,
-            r: 1.4 + Math.random() * 0.6,
-          });
+          const omega = (dir * (Math.PI * 2)) / revSec;
+          nodes.push({ angle, omega, ring, r: 1.3 + Math.random() * 0.7 });
         }
       }
     }
@@ -105,9 +97,19 @@ export default function HeroOrbit({
       return INNER + (OUTER - INNER) * t;
     }
 
+    let lastLayoutKey = "";
+    function emitLayout(positions: Record<string, { x: number; y: number; ring: number }>) {
+      if (!onLayout) return;
+      const ids = Object.keys(positions).sort().join(",");
+      const key = ids + "|" + w + "x" + h + "|" + ellipse + "|" + ticksPerRing;
+      if (key !== lastLayoutKey) {
+        lastLayoutKey = key;
+        onLayout(positions);
+      }
+    }
+
     function drawLoop() {
       let last = performance.now();
-
       const frame = (now: number) => {
         const dt = Math.max(0.001, Math.min(0.033, (now - last) / 1000));
         last = now;
@@ -119,7 +121,7 @@ export default function HeroOrbit({
 
         ctx.clearRect(0, 0, cssW, cssH);
 
-        // 1) Orbit guides (ON by default)
+        // 1) guides
         if (showGuides) {
           ctx.save();
           ctx.strokeStyle = GUIDE_COLOR;
@@ -133,13 +135,12 @@ export default function HeroOrbit({
           ctx.restore();
         }
 
-        // 2) Dots
+        // 2) ambient nodes
         for (const n of nodes) {
           n.angle = (n.angle + n.omega * dt) % (Math.PI * 2);
           const R = ringRadiusFor(n.ring, cssW, cssH);
           const x = Cx + Math.cos(n.angle) * R;
           const y = Cy + Math.sin(n.angle) * R * (ellipse ?? 0.88);
-
           ctx.beginPath();
           ctx.arc(x, y, n.r, 0, Math.PI * 2);
           ctx.fillStyle = DOT_FILL;
@@ -149,7 +150,28 @@ export default function HeroOrbit({
           ctx.stroke();
         }
 
-        // 3) Nucleus (ON by default)
+        // 3) anchors (fixed ticks)
+        const TAU = Math.PI * 2;
+        const positions: Record<string, { x: number; y: number; ring: number }> = {};
+        if (anchors?.length) {
+          for (const a of anchors) {
+            const R = ringRadiusFor(a.ring, cssW, cssH);
+            const ang = (((a.slot % (ticksPerRing || 12)) + (ticksPerRing || 12)) % (ticksPerRing || 12)) / (ticksPerRing || 12) * TAU;
+            const x = Cx + Math.cos(ang) * R;
+            const y = Cy + Math.sin(ang) * R * (ellipse ?? 0.88);
+            positions[a.id] = { x, y, ring: a.ring };
+
+            ctx.beginPath();
+            ctx.arc(x, y, 2.4, 0, TAU);
+            ctx.fillStyle = "rgba(235,240,255,0.9)";
+            ctx.fill();
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = "rgba(235,240,255,0.45)";
+            ctx.stroke();
+          }
+        }
+
+        // 4) nucleus
         if (showNucleus) {
           const unit = Math.min(cssW, cssH) / 6;
           const rad = Math.max(5, unit * 0.12);
@@ -162,13 +184,12 @@ export default function HeroOrbit({
           ctx.stroke();
         }
 
+        emitLayout(positions);
         raf = requestAnimationFrame(frame);
       };
-
       raf = requestAnimationFrame(frame);
     }
 
-    // init
     resize();
     rebuildNodes();
     drawLoop();
@@ -176,6 +197,8 @@ export default function HeroOrbit({
     const ro = new ResizeObserver(() => {
       resize();
       rebuildNodes();
+      // cause next frame to emit layout
+      lastLayoutKey = "";
     });
     ro.observe(wrap);
 
@@ -183,9 +206,12 @@ export default function HeroOrbit({
       cancelAnimationFrame(raf);
       ro.disconnect();
     };
-  }, [mode, height, ellipse, density, showGuides, showNucleus]);
+  }, [
+    `${mode}|${height}|${ellipse}|${density}|${showGuides}|${showNucleus}|${JSON.stringify(
+      anchors
+    )}|${ticksPerRing}|${!!onLayout}`,
+  ]);
 
-  // wrappers
   const wrapClasses =
     mode === "ambient"
       ? "absolute inset-0"
