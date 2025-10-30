@@ -1,11 +1,10 @@
-import type { NextRequest } from "next/server";
-
+import { site } from "@/lib/site";
 export const runtime = "edge";
 
-export function GET(_req: NextRequest) {
+export function GET() {
   const body = `User-agent: *
 Allow: /
-Sitemap: https://example.com/sitemap.xml
+Sitemap: ${site.url}/sitemap.xml
 `;
   return new Response(body, { headers: { "Content-Type": "text/plain" } });
 }
