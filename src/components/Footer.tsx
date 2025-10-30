@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function Footer() {
   return (
     <footer className="mt-16 border-t border-white/5">
-      <div className="container py-8 text-sm text-muted flex flex-col md:flex-row gap-4 md:items-center md:justify-between">
+      <div className="w-full px-4 sm:px-6 md:px-8 lg:px-12 py-8 flex flex-col sm:flex-row items-center justify-between gap-3">
         <p>© {new Date().getFullYear()} Rahul. All rights reserved.</p>
         <div className="flex gap-3">
           <Link href="/uses" className="hover:text-fg">Uses</Link>
