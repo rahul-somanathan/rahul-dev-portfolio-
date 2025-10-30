@@ -1,5 +1,5 @@
 import { getProjects } from "@/lib/projects";
-import ProjectCard from "@/components/ProjectCard";
+import WorkGrid from "@/features/work/WorkGrid";
 
 export const metadata = {
   title: "Work — Rahul",
@@ -15,9 +15,7 @@ export default function Work() {
         A curated set of projects that balance scale, reliability, and clarity.
       </p>
 
-      <div className="grid md:grid-cols-2 gap-4 md:gap-6 mt-8">
-        {projects.map(p => <ProjectCard key={p.slug} p={p} />)}
-      </div>
+      <WorkGrid projects={projects} />
     </section>
   );
 }
