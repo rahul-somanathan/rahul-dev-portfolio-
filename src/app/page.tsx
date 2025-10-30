@@ -1,5 +1,6 @@
 import HeroOrbit from "@/features/hero/HeroOrbit";
 import MetricChip from "@/components/MetricChip";
+import ProjectCardMini from "@/components/ProjectCardMini";
 import { getProjects } from "@/lib/projects";
 import Link from "next/link";
 
@@ -11,6 +12,7 @@ export default function Home() {
     { label: "Scale", value: "1M+ users/yr" },
     { label: "Speed", value: "days → hours" },
   ];
+  const featured = ps.slice(0, 3);
 
   return (
     <main className="min-h-screen container py-14">
@@ -47,6 +49,17 @@ export default function Home() {
             Contact
           </Link>
         </div>
+
+        {/* Featured Work */}
+        <section className="mt-10">
+          <div className="flex items-baseline justify-between">
+            <h2 className="text-xl md:text-2xl font-medium">Featured Work</h2>
+            <Link href="/work" className="text-sm text-muted hover:text-fg">See all →</Link>
+          </div>
+          <div className="mt-4 grid md:grid-cols-3 gap-4 md:gap-6">
+            {featured.map(p => <ProjectCardMini key={p.slug} p={p} />)}
+          </div>
+        </section>
       </div>
     </main>
   );
