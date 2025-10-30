@@ -7,6 +7,20 @@
     "period": { "start": "2019-04", "end": "2021-09" },
     "summary": "Re-architected legacy tax platform into .NET Core microservices on Azure; enabled 1M+ filings/year with 99.9% uptime.",
     "problem": "Rigid monolith, long release cycles, limited observability.",
+    "constraints": [
+      "Zero data loss tolerance; strict audit requirements",
+      "Parallel run with legacy for one tax season (no big-bang)",
+      "Ops headcount unchanged; observability must be self-serve"
+    ],
+    "reflection": "Designing for auditability early paid off—structured logs + traces reduced triage time. If revisiting, I’d push event-sourcing for filings to simplify reconciliation windows.",
+    "artifacts": [
+      {
+        "type": "image",
+        "src": "/artifacts/tax-modernization-azure/arch-v1.svg",
+        "caption": "High-level service decomposition & platform layer"
+      }
+    ],
+
     "approach": [
       "Domain-aligned microservices with Docker & IaC",
       "Async APIs + caching for throughput",
@@ -39,7 +53,12 @@
       { "label": "Ops cost", "value": "-18%" }
     ],
     "stack": ["Node.js", "Kafka", "TimescaleDB", "React", "Grafana"],
-    "tags": ["distributed-systems", "ai-automation", "observability", "frontend"]
+    "tags": [
+      "distributed-systems",
+      "ai-automation",
+      "observability",
+      "frontend"
+    ]
   },
   {
     "slug": "credential-rotation-platform",

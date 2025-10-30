@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540">
+  <defs>
+    <style>
+      .b{fill:#13151a;stroke:#ffffff22;stroke-width:2}
+      .t{fill:#e7e9ee;font:14px/1.4 -apple-system,BlinkMacSystemFont,Segoe UI,Inter,Helvetica,Arial}
+      .s{fill:#9aa3b2}
+      .a{stroke:#7aa2ff;stroke-width:2;marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L6,3 z" fill="#7aa2ff"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#0b0c0f"/>
+  <rect x="40" y="60" width="260" height="120" rx="12" class="b"/><text x="55" y="95" class="t">Legacy Monolith</text><text x="55" y="120" class="s">Batch jobs, tight coupling</text>
+  <rect x="360" y="40" width="540" height="160" rx="14" class="b"/>
+  <text x="375" y="70" class="t">Microservices</text>
+  <rect x="380" y="90" width="150" height="90" rx="10" class="b"/><text x="395" y="120" class="t">Auth</text>
+  <rect x="540" y="90" width="150" height="90" rx="10" class="b"/><text x="555" y="120" class="t">Filing API</text>
+  <rect x="700" y="90" width="180" height="90" rx="10" class="b"/><text x="715" y="120" class="t">Payments</text>
+
+  <rect x="40" y="300" width="860" height="180" rx="14" class="b"/>
+  <text x="55" y="330" class="t">Platform Layer</text>
+  <rect x="60" y="350" width="180" height="100" rx="10" class="b"/><text x="75" y="380" class="t">API Gateway</text>
+  <rect x="260" y="350" width="180" height="100" rx="10" class="b"/><text x="275" y="380" class="t">Cache (Redis)</text>
+  <rect x="460" y="350" width="180" height="100" rx="10" class="b"/><text x="475" y="380" class="t">Observability</text>
+  <rect x="660" y="350" width="220" height="100" rx="10" class="b"/><text x="675" y="380" class="t">CI/CD + IaC</text>
+
+  <line x1="300" y1="120" x2="380" y2="120" class="a"/>
+  <line x1="300" y1="140" x2="380" y2="140" class="a"/>
+  <line x1="540" y1="180" x2="550" y2="350" class="a"/>
+  <line x1="620" y1="180" x2="730" y2="350" class="a"/>
+  <line x1="450" y1="180" x2="170" y2="350" class="a"/>
+</svg>
