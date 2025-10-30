@@ -1,24 +1,37 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "@/styles/globals.css";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { site } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Rahul — Mission Control",
-  description: "I design reliable, human-centered systems — where clarity scales.",
-  metadataBase: new URL("https://example.com"),
+  title: site.name,
+  description: site.description,
+  metadataBase: new URL(site.url),
   openGraph: {
-    title: "Rahul — Mission Control",
-    description: "Systems, clarity, reliability.",
+    title: site.name,
+    description: site.description,
     type: "website",
+    url: site.url,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.name,
+    description: site.description,
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>{children}</body>
+      <body className={inter.className}>
+        <Navbar />
+        <main id="content" className="min-h-[calc(100vh-8rem)]">{children}</main>
+        <Footer />
+      </body>
     </html>
   );
 }
