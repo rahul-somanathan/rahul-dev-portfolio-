@@ -1,6 +1,0 @@
-[
-  { "title": "Clarity", "desc": "Make the system legible. Good names, small surfaces, crisp contracts." },
-  { "title": "Reliability", "desc": "Design for failure. Tests, limits, backpressure, and SLOs." },
-  { "title": "Empathy", "desc": "Optimize for humans: operators, teammates, users." },
-  { "title": "Learning", "desc": "Leave breadcrumbs: docs, ADRs, dashboards, and post-mortems." }
-]
