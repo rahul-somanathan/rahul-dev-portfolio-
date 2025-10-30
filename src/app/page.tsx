@@ -4,7 +4,7 @@ import ProjectCardMini from "@/components/ProjectCardMini";
 import { getProjects } from "@/lib/projects";
 import Link from "next/link";
 import BootGate from "@/components/BootGate";
-import AmbientOrbit from "@/components/AmbientOrbit";
+// NOTE: AmbientOrbit removed
 
 export const dynamic = "error"; // fully static home
 
@@ -19,18 +19,8 @@ function HomeContent() {
 
   return (
     <main className="min-h-screen w-full py-14 relative">
-  <HomeHero />
-      {/* HERO */}
-      <section className="w-full px-4 sm:px-6 md:px-8 lg:px-12 space-y-6">
-        <p className="text-sm text-muted">Portfolio / Mission Control</p>
-        <h1 className="text-[1.75rem] leading-tight sm:text-4xl md:text-5xl font-medium max-w-3xl">
-          I design reliable, human-centered systems — where clarity scales.
-        </h1>
-        <p className="text-sm sm:text-base max-w-2xl text-muted">
-          Bridging distributed systems, AI, and design — turning complex
-          infrastructure into human-readable experiences.
-        </p>
-      </section>
+      {/* Mission Control Hero (single source of truth) */}
+      <HomeHero />
 
       {/* METRICS */}
       <section className="w-full px-4 sm:px-6 md:px-8 lg:px-12 mt-8">
@@ -79,8 +69,7 @@ function HomeContent() {
 export default function Home() {
   return (
     <>
-      {/* Home-only full-viewport ambient background */}
-      <AmbientOrbit />
+      {/* Removed <AmbientOrbit /> to avoid duplicate background */}
       <BootGate />
       <HomeContent />
     </>
