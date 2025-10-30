@@ -48,7 +48,7 @@ export default function Contact() {
 
       <div className="flex gap-5 text-muted">
         <a
-          href="https://github.com/rahulsomanathan"
+          href="https://github.com/rahul-somanathan"
           target="_blank"
           rel="noopener noreferrer"
           className="hover:text-fg"
@@ -57,7 +57,7 @@ export default function Contact() {
           <Github className="w-5 h-5" />
         </a>
         <a
-          href="https://linkedin.com/in/rahulsomanathan"
+          href="https://linkedin.com/in/rahul-somanathan"
           target="_blank"
           rel="noopener noreferrer"
           className="hover:text-fg"
