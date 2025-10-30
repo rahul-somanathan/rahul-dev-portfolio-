@@ -7,36 +7,24 @@ import type { Project } from "@/data/types";
 export default function WorkGrid({ projects }: { projects: Project[] }) {
   const reduced = useReducedMotion();
 
-  // Transform-only animation (no opacity), so there is never a blank state.
-  const container = reduced
-    ? {}
-    : {
-        initial: { y: 0 },
-        animate: {
-          y: 0,
-          transition: { staggerChildren: 0.05 },
-        },
-      };
-
-  const item = reduced
-    ? {}
-    : {
-        initial: { y: 0 },               // render-visible baseline
-        animate: { y: 0 },               // parent controls children; we'll do a tiny nudge below
-      };
+  // Proper variants: only define when not reduced
+  const containerVariants = {
+    animate: {
+      transition: { staggerChildren: 0.05 },
+    },
+  };
 
   return (
     <motion.div
       className="grid md:grid-cols-2 gap-4 md:gap-6 mt-8"
       initial={false}
       animate={reduced ? undefined : "animate"}
-      variants={container}
+      variants={reduced ? undefined : containerVariants}
     >
-      {projects.map((p, i) => (
+      {projects.map((p) => (
         <motion.div
           key={p.slug}
-          variants={item}
-          // Tiny transform-only nudge using inline transition
+          // Child uses transform-only nudge; no opacity (avoids blank-first-paint)
           initial={reduced ? false : { y: 6 }}
           animate={reduced ? {} : { y: 0 }}
           transition={{ duration: 0.28, ease: "easeOut" }}

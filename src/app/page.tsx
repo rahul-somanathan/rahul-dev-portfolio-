@@ -1,8 +1,10 @@
-import HeroOrbit from "@/features/hero/HeroOrbit";
 import MetricChip from "@/components/MetricChip";
 import ProjectCardMini from "@/components/ProjectCardMini";
 import { getProjects } from "@/lib/projects";
 import Link from "next/link";
+import HeroOrbitMount from "@/features/hero/HeroOrbitMount";
+
+export const dynamic = 'error'; // fully static home
 
 export default function Home() {
   const ps = getProjects();
@@ -25,7 +27,7 @@ export default function Home() {
           Calm precision. Cinematic motion. Narrative depth. This is the interface of an engineer’s mind.
         </p>
 
-        <HeroOrbit />
+        <HeroOrbitMount />
 
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {signals.map((s, i) => (
@@ -33,7 +35,6 @@ export default function Home() {
           ))}
         </div>
 
-        {/* CTA row */}
         <div className="mt-6 flex flex-wrap gap-3">
           <a
             href="/docs/resume.pdf"
@@ -50,14 +51,13 @@ export default function Home() {
           </Link>
         </div>
 
-        {/* Featured Work */}
         <section className="mt-10">
           <div className="flex items-baseline justify-between">
             <h2 className="text-xl md:text-2xl font-medium">Featured Work</h2>
             <Link href="/work" className="text-sm text-muted hover:text-fg">See all →</Link>
           </div>
           <div className="mt-4 grid md:grid-cols-3 gap-4 md:gap-6">
-            {featured.map(p => <ProjectCardMini key={p.slug} p={p} />)}
+            {ps.slice(0,3).map(p => <ProjectCardMini key={p.slug} p={p} />)}
           </div>
         </section>
       </div>
