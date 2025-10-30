@@ -1,3 +1,4 @@
+import HomeHero from "@/components/HomeHero";
 import MetricChip from "@/components/MetricChip";
 import ProjectCardMini from "@/components/ProjectCardMini";
 import { getProjects } from "@/lib/projects";
@@ -18,6 +19,7 @@ function HomeContent() {
 
   return (
     <main className="min-h-screen w-full py-14 relative">
+  <HomeHero />
       {/* HERO */}
       <section className="w-full px-4 sm:px-6 md:px-8 lg:px-12 space-y-6">
         <p className="text-sm text-muted">Portfolio / Mission Control</p>
