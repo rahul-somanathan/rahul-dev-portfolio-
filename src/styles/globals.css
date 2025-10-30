@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+/* Tailwind v4: define tokens with @theme so utilities like bg-bg, text-fg exist */
+@theme {
+  --color-bg: #0b0c0f;
+  --color-fg: #e7e9ee;
+  --color-muted: #9aa3b2;
+  --color-card: #13151a;
+  --color-accent: #7aa2ff;
+}
+
+:root { color-scheme: dark; }
+
+body {
+  @apply bg-bg text-fg antialiased;
+}
