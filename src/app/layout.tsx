@@ -4,6 +4,8 @@ import "@/styles/globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { site } from "@/lib/site";
+import PaletteProvider from "@/features/palette/PaletteProvider";
+import CommandPalette from "@/features/palette/CommandPalette";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -28,9 +30,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
-        <Navbar />
-        <main id="content" className="min-h-[calc(100vh-8rem)]">{children}</main>
-        <Footer />
+        <PaletteProvider>
+          <Navbar />
+          <main id="content" className="min-h-[calc(100vh-8rem)]">{children}</main>
+          <Footer />
+          <CommandPalette />
+        </PaletteProvider>
       </body>
     </html>
   );
